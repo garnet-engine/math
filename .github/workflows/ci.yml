@@ -1,14 +1,27 @@
-name: Crystal CI
-on: [push, pull_request]
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
     runs-on: ubuntu-latest
-    container:
-      image: crystallang/crystal
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v2
-      - name: Install dependencies
+      - uses: actions/checkout@v4
+
+      - uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: 1.19.1
+
+      - name: Install shards
         run: shards install
-      - name: Crystal Spec
+
+      - name: Run specs
         run: crystal spec
