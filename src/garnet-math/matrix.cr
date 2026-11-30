@@ -27,19 +27,22 @@ module Garnet::Math::Matrix(T)
       @buffer = StaticArray(T, {{fields.size}}).new(0)
     end
 
-    def initialize(&block : Int32 -> T)
+    # Builds a matrix from the block's value for each flat index. The block is
+    # inlined, not captured, so building a matrix never allocates.
+    def initialize(& : Int32 -> T)
       initialize
-      update!(&block)
+      update! { |i| yield i }
     end
 
-    def update!(&block : Int32 -> T)
+    def update!(& : Int32 -> T)
       0.upto(size - 1) do |i|
         self[i] = yield i
       end
     end
 
+    # Returns an independent copy (the block is inlined, so this doesn't allocate).
     def clone
-      self.class.new { |i| @buffer[i] }
+      self.class.new { |i| @buffer.unsafe_fetch(i) }
     end
 
     delegate unsafe_fetch, to_unsafe, to: @buffer
@@ -84,7 +87,8 @@ module Garnet::Math::Matrix(T)
 
     def ==(other)
       return false if size != other.size
-      zip(other).all? { |(a, b)| a == b }
+      each_with_index { |value, index| return false unless value == other[index] }
+      true
     end
 
     def +(other : self)
@@ -118,7 +122,7 @@ module Garnet::Math::Matrix(T)
     end
 
     def dot(other : self)
-      map { |i| self[i] * other[i] }.sum
+      size.times.sum(T.zero) { |i| self[i] * other[i] }
     end
     def **(other : self)
       dot other

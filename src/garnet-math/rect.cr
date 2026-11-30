@@ -1,5 +1,5 @@
 require "./matrix"
-require "./point"
+require "./vec"
 require "./size"
 
 struct Garnet::Math::Rect
@@ -16,19 +16,30 @@ struct Garnet::Math::Rect
     vector
   end
 
-  def self.new(origin : Point, dimensions : Size)
+  def self.new(origin : Vec2, dimensions : Size)
     new origin.x, origin.y, dimensions.width, dimensions.height
   end
 
-  def origin
-    Point.new(x, y)
+  # Creates a rectangle from any numeric components.
+  def self.new(x : Number, y : Number, width : Number, height : Number)
+    new x.to_f32, y.to_f32, width.to_f32, height.to_f32
+  end
+
+  # The corner at `x`, `y`.
+  def origin : Vec2
+    Vec2.new(x, y)
+  end
+
+  # The center point.
+  def center : Vec2
+    Vec2.new(x + width / 2, y + height / 2)
   end
 
   def dimensions
     Size.new(width, height)
   end
 
-  def contains?(point : Point)
+  def contains?(point : Vec2)
     x <= point.x &&
       y <= point.y &&
       point.x <= x + width &&

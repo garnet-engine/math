@@ -140,3 +140,16 @@ describe Mat4 do
     end
   end
 end
+
+describe "Mat4#inverse?" do
+  it "inverts projections and rejects singular matrices" do
+    camera = Mat4.perspective(1.1_f32, 1.6_f32, 0.3_f32, 320_f32) * Mat4.look_at(Vec3.new(1, 2, 3), Vec3.new(0, 0, -5))
+    inverse = camera.inverse?.not_nil!
+    product = camera * inverse
+    16.times { |i| product[i].should be_close(i % 5 == 0 ? 1 : 0, 1e-3) }
+    x, y, z, w = inverse.transform(0_f32, 0_f32, 0.5_f32, 1_f32)
+    a, b, c, d = camera.transform(x / w, y / w, z / w, 1_f32)
+    (c / d).should be_close(0.5, 1e-4)
+    Mat4.new(StaticArray(Float32, 16).new(0_f32)).inverse?.should be_nil
+  end
+end

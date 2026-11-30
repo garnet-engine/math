@@ -4,11 +4,11 @@ require "../src/garnet-math/rect"
 include Garnet::Math
 
 describe Rect do
-  describe "#initialize(origin : Point, size : Size)" do
+  describe "#initialize(origin : Vec2, size : Size)" do
     it "has correct derived attributes" do
       origin_x = 100f32
       origin_y = 200f32
-      origin = Point.new(origin_x, origin_y)
+      origin = Vec2.new(origin_x, origin_y)
       width = 300f32
       height = 400f32
       size = Size.new(width, height)
@@ -44,7 +44,7 @@ describe Rect do
     it "grows by f32 size" do
       origin_x = 100f32
       origin_y = 200f32
-      origin = Point.new(origin_x, origin_y)
+      origin = Vec2.new(origin_x, origin_y)
       width = 300f32
       height = 400f32
       size = Size.new(width, height)
@@ -61,7 +61,7 @@ describe Rect do
     it "grows by f32 width and height" do
       origin_x = 100f32
       origin_y = 200f32
-      origin = Point.new(origin_x, origin_y)
+      origin = Vec2.new(origin_x, origin_y)
       width = 300f32
       height = 400f32
       size = Size.new(width, height)
@@ -78,7 +78,7 @@ describe Rect do
     it "grows by size instance" do
       origin_x = 100f32
       origin_y = 200f32
-      origin = Point.new(origin_x, origin_y)
+      origin = Vec2.new(origin_x, origin_y)
       width = 300f32
       height = 400f32
       size = Size.new(width, height)
@@ -94,38 +94,38 @@ describe Rect do
     end
   end
 
-  describe "#contains?(other : Point)" do
+  describe "#contains?(other : Vec2)" do
     it "is contained" do
-      origin = Point.new(100f32, 200f32)
+      origin = Vec2.new(100f32, 200f32)
       size = Size.new(300f32, 400f32)
       rect = Rect.new(origin, size)
 
-      rect.contains?(Point.new(101f32, 201f32)).should eq(true) # top-left
-      rect.contains?(Point.new(101f32, 599f32)).should eq(true) # top-right
-      rect.contains?(Point.new(399f32, 201f32)).should eq(true) # bottom-left
-      rect.contains?(Point.new(399f32, 599f32)).should eq(true) # bottom-right
+      rect.contains?(Vec2.new(101f32, 201f32)).should eq(true) # top-left
+      rect.contains?(Vec2.new(101f32, 599f32)).should eq(true) # top-right
+      rect.contains?(Vec2.new(399f32, 201f32)).should eq(true) # bottom-left
+      rect.contains?(Vec2.new(399f32, 599f32)).should eq(true) # bottom-right
     end
 
     it "is not contained" do
-      origin = Point.new(100f32, 200f32)
+      origin = Vec2.new(100f32, 200f32)
       size = Size.new(300f32, 400f32)
       rect = Rect.new(origin, size)
 
       # top-left
-      rect.contains?(Point.new(99f32, 201f32)).should eq(false)
-      rect.contains?(Point.new(101f32, 199f32)).should eq(false)
+      rect.contains?(Vec2.new(99f32, 201f32)).should eq(false)
+      rect.contains?(Vec2.new(101f32, 199f32)).should eq(false)
 
       # top-right
-      rect.contains?(Point.new(599f32, 199f32)).should eq(false)
-      rect.contains?(Point.new(601f32, 201f32)).should eq(false)
+      rect.contains?(Vec2.new(599f32, 199f32)).should eq(false)
+      rect.contains?(Vec2.new(601f32, 201f32)).should eq(false)
 
       # bottom-left
-      rect.contains?(Point.new(99f32, 599f32)).should eq(false)
-      rect.contains?(Point.new(101f32, 601f32)).should eq(false)
+      rect.contains?(Vec2.new(99f32, 599f32)).should eq(false)
+      rect.contains?(Vec2.new(101f32, 601f32)).should eq(false)
 
       # bottom-right
-      rect.contains?(Point.new(401f32, 599f32)).should eq(false)
-      rect.contains?(Point.new(399f32, 601f32)).should eq(false)
+      rect.contains?(Vec2.new(401f32, 599f32)).should eq(false)
+      rect.contains?(Vec2.new(399f32, 601f32)).should eq(false)
     end
   end
 
@@ -173,7 +173,7 @@ describe Rect do
       width = 300f32
       height = 400f32
       rect = Rect.new(origin_x, origin_y, width, height)
-      rect.inspect.should eq("Garnet::Math::Rect(origin: Garnet::Math::Point(x: 100.0, y: 200.0), size: Garnet::Math::Size(width: 300.0, height: 400.0))")
+      rect.inspect.should eq("Garnet::Math::Rect(origin: Garnet::Math::Vec2(x: 100.0, y: 200.0), size: Garnet::Math::Size(width: 300.0, height: 400.0))")
     end
   end
 end
