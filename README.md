@@ -80,3 +80,10 @@ and `slerp`.
 ## Contributors
 
 - [Stephen Belanger](https://github.com/qard) - creator and maintainer
+
+## Large-world double-precision coordinates
+
+`Vec3d`, `Bounds3d`, `Mat4d`, `WorldPosition`, and `FloatingOrigin` store world
+coordinates in `Float64` and rebase local `Float32` render/physics frames around
+the camera whenever it drifts past `FloatingOrigin#threshold`, preserving
+sub-millimeter precision at planetary scales.
