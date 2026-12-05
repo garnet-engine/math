@@ -7,9 +7,9 @@ struct TestMatrix
   include Matrix(Float32)
 
   fields :a1, :a2, :a3, :a4,
-         :b1, :b2, :b3, :b4,
-         :c1, :c2, :c3, :c4,
-         :d1, :d2, :d3, :d4
+    :b1, :b2, :b3, :b4,
+    :c1, :c2, :c3, :c4,
+    :d1, :d2, :d3, :d4
 
   def row_size
     ::Math.sqrt(size).to_i
@@ -101,7 +101,9 @@ describe Matrix do
     describe "#==(other)" do
       it "should compare equality" do
         matrix = TestMatrix.identity
-        (matrix == matrix.clone).should eq(true)
+        (matrix == matrix.clone).should be_true
+        maybe : TestMatrix? = nil
+        (matrix == maybe).should be_false
       end
     end
   end

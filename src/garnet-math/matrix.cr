@@ -85,10 +85,14 @@ module Garnet::Math::Matrix(T)
       end
     {% end %}
 
-    def ==(other)
+    def ==(other : Indexable)
       return false if size != other.size
       each_with_index { |value, index| return false unless value == other[index] }
       true
+    end
+
+    def ==(other) : Bool
+      false
     end
 
     def +(other : self)
