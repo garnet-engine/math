@@ -5,3 +5,8 @@ crystal: ">= 1.19.1"
 license: MIT
 authors:
   - Stephen Belanger <admin@stephenbelanger.com>
+
+dependencies:
+  garnet-reflect:
+    github: garnet-engine/reflect
+    branch: main
